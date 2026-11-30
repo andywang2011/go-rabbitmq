@@ -156,7 +156,15 @@ func (c *consumer) ConsumeWithConcurrency(ctx context.Context, queue string, con
 		go func() {
 			defer wg.Done()
 			for d := range msgCh {
-				if err := handler(ctx, d); err != nil {
+				err := func() (err error) {
+					defer func() {
+						if rec := recover(); rec != nil {
+							err = fmt.Errorf("rabbitmq: handler panic: %v", rec)
+						}
+					}()
+					return handler(ctx, d)
+				}()
+				if err != nil {
 					_ = d.Nack(false, c.shouldRequeue(d))
 					c.onHandlerError(err)
 				} else {

@@ -14,6 +14,18 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.2.2] - 2026-11-30
+
+
+### Added
+
+- `mqadapter` package: adapts `Producer`/`Consumer` to `go-mq` with `mq.Recover` on handlers.
+
+### Fixed
+
+- Consumer workers recover panics from handlers and Nack the delivery.
+
+
 ## [0.2.0] - 2026-11-07
 
 ### Breaking
